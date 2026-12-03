@@ -23,6 +23,7 @@ interface Props {
   onOpenPath: () => void;
   onOpenFreePlay: () => void;
   onOpenNotes: () => void;
+  onOpenTools: () => void;
   installSlot?: ReactNode;
 }
 
@@ -48,6 +49,7 @@ export function Home({
   onOpenPath,
   onOpenFreePlay,
   onOpenNotes,
+  onOpenTools,
   installSlot,
 }: Props) {
   const invite = useMemo(() => INVITATIONS[Math.floor(Math.random() * INVITATIONS.length)], []);
@@ -120,6 +122,9 @@ export function Home({
           </button>
           <button className="length-chip ghost" onClick={onOpenNotes}>
             read notes
+          </button>
+          <button className="length-chip ghost" onClick={onOpenTools}>
+            tools
           </button>
         </div>
         <div className="input-note">{inputLabel(input)}</div>

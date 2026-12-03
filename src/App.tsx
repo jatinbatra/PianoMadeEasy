@@ -9,6 +9,7 @@ import { Path } from './ui/Path';
 import { FreePlay } from './ui/FreePlay';
 import { NoteTrainer } from './ui/NoteTrainer';
 import { SongSheet } from './ui/SongSheet';
+import { Tools } from './ui/Tools';
 import { Onboarding, needsOnboarding } from './ui/Onboarding';
 import { InstallPrompt } from './ui/InstallPrompt';
 import { maybeNotify } from './notify/notify';
@@ -52,7 +53,7 @@ import { pickChunks, ownedCount, newChunkProgress, updateChunkProgress, chunkKey
 import type { Song, SongChunk } from './types/song';
 import type { SessionResult, PracticeDay } from './types';
 
-type Screen = 'home' | 'session' | 'summary' | 'songs' | 'progress' | 'settings' | 'path' | 'freeplay' | 'notes' | 'songsheet';
+type Screen = 'home' | 'session' | 'summary' | 'songs' | 'progress' | 'settings' | 'path' | 'freeplay' | 'notes' | 'songsheet' | 'tools';
 
 export function App() {
   const input = useInput();
@@ -204,6 +205,7 @@ export function App() {
           onOpenPath={() => setScreen('path')}
           onOpenFreePlay={() => setScreen('freeplay')}
           onOpenNotes={() => setScreen('notes')}
+          onOpenTools={() => setScreen('tools')}
           installSlot={<InstallPrompt />}
         />
       )}
@@ -234,6 +236,7 @@ export function App() {
       {screen === 'songsheet' && sheetSong && (
         <SongSheet song={sheetSong} onBack={() => setScreen('songs')} />
       )}
+      {screen === 'tools' && <Tools onBack={() => setScreen('home')} />}
       {screen === 'progress' && (
         <Progress
           days={days}
